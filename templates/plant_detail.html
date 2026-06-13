@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ plant.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .detail-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .btn-home {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 22px;
+            transition: 0.3s;
+            margin-bottom: 24px;
+        }
+        .btn-home:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        .breadcrumb {
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #6a7e6a;
+        }
+        .breadcrumb a {
+            color: #5a7a4a;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .detail-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        .detail-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .detail-content {
+            padding: 32px 40px;
+        }
+        .detail-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e2b1e;
+            margin-bottom: 16px;
+        }
+        .detail-description {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #5a6e5a;
+            margin-bottom: 24px;
+        }
+        .detail-price-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .price-final {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e2b1e;
+        }
+        .price-old {
+            font-size: 20px;
+            color: #a0a0a0;
+            text-decoration: line-through;
+        }
+        .price-discount {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .btn-generate {
+            display: inline-block;
+            background: #4CAF50;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-generate:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+        }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #eaeaea;
+            margin-top: 24px;
+            color: #6a7e6a;
+            font-size: 14px;
+        }
+        .detail-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="/" class="btn-home" title="На главную">🏠</a>
+
+        <nav class="breadcrumb">
+            <a href="/">Главная</a> / <a href="{{ url_for('plant', category=category) }}">{{ category_title }}</a> / {{ plant.name }}
+        </nav>
+
+        <div class="detail-card">
+            <img src="{{ url_for('static', filename=plant.image) }}" alt="{{ plant.name }}" class="detail-image">
+
+            <div class="detail-content">
+                <h1 class="detail-title">{{ plant.name }}</h1>
+
+                <p class="detail-description">{{ plant.description }}</p>
+
+                <div class="detail-price-row">
+                    <span class="price-final">{{ plant.final_price }} ₽</span>
+                    {% if plant.discount > 0 %}
+                    <span class="price-old">{{ plant.price }} ₽</span>
+                    <span class="price-discount">-{{ plant.discount }}%</span>
+                    {% endif %}
+                </div>
+
+                <a href="{{ url_for('generate_post', category=category, plant_name=plant.name) }}" class="btn-generate">
+                    Сгенерировать пост
+                </a>
+
+                <div class="detail-meta">
+                    <span>💰 Цена: {{ plant.final_price }} ₽</span>
+                    {% if plant.discount > 0 %}
+                    <span>🔥 Скидка: {{ plant.discount }}%</span>
+                    {% endif %}
+                    <span>📦 В наличии</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generatePost(name, description, price) {
+            const templates = [
+                `🌿 ${name}\n\n${description}\n\n💰 Цена: ${price} ₽\n\n#растения #сад #ландшафтныйдизайн`,
+                `🪴 Хотите уютный уголок природы?\n\n${name} — идеальный выбор!\n${description}\n\n💰 всего ${price} ₽\n\nПодробнее в профиле 👇`,
+                `✨ Новинка: ${name}\n\n${description}\n\n💰 Специальная цена: ${price} ₽\n\n🚚 Доставка по всей стране\n📦 Качественная упаковка\n\nЗакажите сейчас!`
+            ];
+
+            const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
+            navigator.clipboard.writeText(randomTemplate).then(() => {
+                alert('Пост скопирован в буфер обмена! ✅');
+            });
+        }
+    </script>
+</body>
+</html>

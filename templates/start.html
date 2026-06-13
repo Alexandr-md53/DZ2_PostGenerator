@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор постов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .btn-home {
+            display: inline-block;
+            background: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        .btn-home:hover {
+            background: #388E3C;
+        }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 24px;">
+        <a href="/" class="btn-home">Домой</a>
+    </div>
+    <h1>Генератор постов — стартовая страница</h1>
+    <p>Это тестовая страница Flask. Всё работает.</p>
+</body>
+</html>

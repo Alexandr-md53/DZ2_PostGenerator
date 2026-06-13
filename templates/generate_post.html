@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор поста для {{ plant.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .post-generator {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .btn-home {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 22px;
+            transition: 0.3s;
+            margin-bottom: 24px;
+        }
+        .btn-home:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        .breadcrumb {
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #6a7e6a;
+        }
+        .breadcrumb a {
+            color: #5a7a4a;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .generator-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        .generator-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .generator-content {
+            padding: 32px 40px;
+        }
+        .generator-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e2b1e;
+            margin-bottom: 16px;
+        }
+        .generator-description {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #5a6e5a;
+            margin-bottom: 20px;
+        }
+        .generator-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e2b1e;
+            margin-bottom: 24px;
+        }
+        .social-post {
+            background: #f0f8ef;
+            border-left: 4px solid #4CAF50;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 24px;
+        }
+        .social-post h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 12px;
+        }
+        .social-post p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #3a5a3a;
+            margin: 0;
+        }
+        .post-form {
+            margin-top: 24px;
+        }
+        .post-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e2b1e;
+            margin-bottom: 8px;
+        }
+        .post-form textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 16px;
+            border: 2px solid #e4eae2;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #1e2b1e;
+            background: #fafbfa;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .post-form textarea:focus {
+            border-color: #7a9a6a;
+            box-shadow: 0 0 0 4px rgba(90, 122, 74, 0.1);
+            background: #fff;
+        }
+        .btn-generate {
+            display: inline-block;
+            background: #4CAF50;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .btn-generate:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="post-generator">
+        <a href="/" class="btn-home" title="На главную">🏠</a>
+
+        <nav class="breadcrumb">
+            <a href="/">Главная</a> / <a href="{{ url_for('plant', category=category) }}">{{ category_title }}</a> / <a href="{{ url_for('plant_detail', category=category, plant_name=plant.name) }}">{{ plant.name }}</a> / Генератор поста
+        </nav>
+
+        <div class="generator-card">
+            <img src="{{ url_for('static', filename=plant.image) }}" alt="{{ plant.name }}" class="generator-image">
+
+            <div class="generator-content">
+                <h1 class="generator-title">Генератор поста для {{ plant.name }}</h1>
+
+                <p class="generator-description">{{ plant.description }}</p>
+
+                <div class="social-post">
+                    <h3>Предложение для поста:</h3>
+                    <p>
+                        🌱 {{ plant.name }} — {{ plant.description }}.<br>
+                        Представьте, что у вас дома появился кусочек природы: аромат, настроение и уют.<br>
+                        А вы пробовали выращивать {{ plant.name }} у себя? Поделитесь впечатлениями!<br>
+                        ✨ Добавьте магию в свой сад — закажите прямо сейчас.
+                    </p>
+                </div>
+
+                <p class="generator-price"><strong>Цена:</strong> {{ plant.final_price }} ₽</p>
+
+                <form class="post-form" action="/generate" method="post">
+                    <input type="hidden" name="plant_name" value="{{ plant.name }}">
+                    <input type="hidden" name="category" value="{{ category }}">
+                    <label for="post_text">Описание растения (можно отредактировать перед отправкой):</label>
+                    <textarea name="text" id="post_text" rows="6">{{ plant.description }}</textarea>
+                    <button type="submit" class="btn-generate">Улучшить пост</button>
+                </form>
+
+                {% if improved_text %}
+                <div class="improved-post">
+                    <h3>Улучшенный пост от Nex AGI:</h3>
+                    <p>{{ improved_text }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
